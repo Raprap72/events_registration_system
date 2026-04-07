@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Participant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-cancel {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        .btn-cancel:hover {
+            background-color: #545b62;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .result h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .result p {
+            margin: 5px 0;
+        }
+        .result strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Participant</h1>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('participants') }}">Participants</a>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="search_type">Search by:</label>
+                <select id="search_type" name="search_type" required>
+                    <option value="id">Participant ID</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="search_term">Search Term:</label>
+                <input type="text" id="search_term" name="search_term" required>
+            </div>
+            
+            <button type="submit" class="btn">Search</button>
+            <a href="{{ url_for('participants') }}" class="btn btn-cancel">Cancel</a>
+        </form>
+        
+        {% if participant %}
+        <div class="result">
+            <h3>Participant Found</h3>
+            <p><strong>Participant ID:</strong> {{ participant.partID }}</p>
+            <p><strong>Name:</strong> {{ participant.partFName }} {{ participant.partLName }}</p>
+            <p><strong>Event:</strong> {{ participant.evName }}</p>
+            <p><strong>Discount Rate:</strong> {{ participant.partDRate }}%</p>
+            <div style="margin-top: 15px;">
+                <a href="{{ url_for('update_participant', part_id=participant.partID) }}" class="btn">Update</a>
+                <a href="{{ url_for('delete_participant', part_id=participant.partID) }}" class="btn delete" style="background-color: #dc3545; margin-left: 10px;" onclick="return confirm('Are you sure?')">Delete</a>
+            </div>
+        </div>
+        {% elif request.method == 'POST' %}
+        <div class="result" style="border-left-color: #dc3545;">
+            <h3 style="color: #dc3545;">No Participant Found</h3>
+            <p>No participant matches your search criteria.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .actions a {
+            color: #007bff;
+            text-decoration: none;
+            padding: 4px 8px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .actions a:hover {
+            background-color: #007bff;
+            color: white;
+        }
+        .delete {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        .delete:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Events Management</h1>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('add_event') }}">Add Event</a>
+            <a href="{{ url_for('search_event') }}">Search Event</a>
+        </div>
+        
+        <h2>Events List</h2>
+        {% if events %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Code</th>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Registration Fee</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.evCode }}</td>
+                    <td>{{ event.evName }}</td>
+                    <td>{{ event.evDate }}</td>
+                    <td>{{ event.evVenue }}</td>
+                    <td>${{ "%.2f"|format(event.evRFee) }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('update_event', ev_code=event.evCode) }}">Update</a>
+                        <a href="{{ url_for('delete_event', ev_code=event.evCode) }}" class="delete" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No events found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

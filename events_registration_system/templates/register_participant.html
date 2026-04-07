@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Participant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-cancel {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        .btn-cancel:hover {
+            background-color: #545b62;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .info-box h4 {
+            margin-top: 0;
+            color: #0c5460;
+        }
+        .info-box p {
+            margin-bottom: 0;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register Participant</h1>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('registrations') }}">Registrations</a>
+        </div>
+        
+        <div class="info-box">
+            <h4>Fee Calculation</h4>
+            <p>The registration fee will be automatically calculated based on the event's registration fee minus the participant's discount rate.</p>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="regCode">Registration Code:</label>
+                <input type="number" id="regCode" name="regCode" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="partID">Participant:</label>
+                <select id="partID" name="partID" required>
+                    <option value="">Select a Participant</option>
+                    {% for participant in participants %}
+                    <option value="{{ participant.partID }}">{{ participant.partFName }} {{ participant.partLName }} - {{ participant.evName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="regDate">Registration Date:</label>
+                <input type="date" id="regDate" name="regDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="regPMode">Payment Mode:</label>
+                <select id="regPMode" name="regPMode" required>
+                    <option value="">Select Payment Mode</option>
+                    <option value="Card">Card</option>
+                    <option value="Cash">Cash</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Register Participant</button>
+            <a href="{{ url_for('registrations') }}" class="btn btn-cancel">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

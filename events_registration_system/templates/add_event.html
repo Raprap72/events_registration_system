@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-cancel {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        .btn-cancel:hover {
+            background-color: #545b62;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add Event</h1>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('events') }}">Events</a>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="evCode">Event Code:</label>
+                <input type="number" id="evCode" name="evCode" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="evName">Event Name:</label>
+                <input type="text" id="evName" name="evName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="evDate">Event Date:</label>
+                <input type="date" id="evDate" name="evDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="evVenue">Event Venue:</label>
+                <input type="text" id="evVenue" name="evVenue" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="evRFee">Registration Fee:</label>
+                <input type="number" id="evRFee" name="evRFee" step="0.01" required>
+            </div>
+            
+            <button type="submit" class="btn">Add Event</button>
+            <a href="{{ url_for('events') }}" class="btn btn-cancel">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
